@@ -1,6 +1,15 @@
 #!/bin/bash
 
-GITHUB_DIR="Desktop/mtk-client" 
+GITHUB_DIR="/home/user/Desktop/mtkclient"
+
+# Display ASCII art
+cat << "EOF"
+ ___  ___ ______ __ __     __    ___ ____  __ ____  ______
+ ||\\//|| | || | || //    (( \  //   || \\ || || \\ | || |
+ || \/ ||   ||   ||<<      \\  ((    ||_// || ||_//   ||  
+ ||    ||   ||   || \\    \_))  \\__ || \\ || ||      ||  
+                                                          
+EOF
 
 sudo apt update
 sudo apt upgrade -y
@@ -11,7 +20,11 @@ sudo apt --fix-missing install -y
 sudo apt autoremove -y
 sudo apt autoclean -y
 
-if [ -d "$GITHUB_DIR" ]; then
-  cd "$GITHUB_DIR" || exit
+cd "$GITHUB_DIR"
+git pull
 
-  git pull
+cd
+cd "$GITHUB_DIR"
+. ~/.venv/bin/activate
+python3 mtk_gui.py
+
