@@ -26,5 +26,6 @@ git pull
 cd
 cd "$GITHUB_DIR"
 . ~/.venv/bin/activate
+pip3 install -r requirements.txt
+pip3 install .
 python3 mtk_gui.py
-
